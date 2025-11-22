@@ -6,6 +6,9 @@ Features include WebSocket live updates, smart DEX routing, queue workers, Postg
 
 ---
 
+## Deployed Link
+- (https://github.com/abhikr643/Eterna--Backend-Order-Execution-Engine)
+
 ## ⭐ Features
 
 - **Market Orders** — Immediate execution  
