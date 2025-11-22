@@ -1,0 +1,98 @@
+{
+  "info": {
+    "name": "Eterna Labs - Order Execution Engine",
+    "_postman_id": "a5b1bc50-ec97-4e16-889c-723c15e52d9e",
+    "description": "Postman collection for Market, Limit, Sniper order execution engine with WebSocket updates.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/health"
+      },
+      "response": []
+    },
+    {
+      "name": "Create Market Order",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"type\": \"market\",\n  \"tokenIn\": \"SOL\",\n  \"tokenOut\": \"USDC\",\n  \"amount\": \"10\"\n}"
+        },
+        "url": "{{base_url}}/api/orders/execute"
+      },
+      "response": []
+    },
+    {
+      "name": "Create Limit Order",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"type\": \"limit\",\n  \"tokenIn\": \"SOL\",\n  \"tokenOut\": \"USDC\",\n  \"amount\": \"10\",\n  \"limitPrice\": \"100\"\n}"
+        },
+        "url": "{{base_url}}/api/orders/execute"
+      },
+      "response": []
+    },
+    {
+      "name": "Create Sniper Order",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"type\": \"sniper\",\n  \"tokenIn\": \"SOL\",\n  \"tokenOut\": \"USDC\",\n  \"amount\": \"10\"\n}"
+        },
+        "url": "{{base_url}}/api/orders/execute"
+      },
+      "response": []
+    },
+    {
+      "name": "WebSocket - Order Status Stream",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "console.log(\"Connect WebSocket manually using: ws://localhost:3000/api/orders/<ORDER_ID>/ws\");"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/orders/:orderId/ws"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000"
+    }
+  ]
+}
